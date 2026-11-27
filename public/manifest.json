@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Airlock — private hybrid AI",
+  "short_name": "Airlock",
+  "version": "1.0.0",
+  "description": "Ask AI about sensitive documents. Gemini Nano strips identifiers on-device; the cloud only ever sees placeholders.",
+  "minimum_chrome_version": "139",
+  "action": { "default_title": "Open Airlock" },
+  "side_panel": { "default_path": "index.html" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["sidePanel", "contextMenus", "storage", "activeTab", "scripting"],
+  "optional_host_permissions": ["<all_urls>"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

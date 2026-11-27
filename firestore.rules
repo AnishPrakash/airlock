@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each anonymous user can only read/write their own settings.
+    // (No recursive wildcard here: rules are OR-ed, so one would bypass the ledger shape check below.)
+    match /users/{uid}/settings/{docId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Ledger entries are metadata only. Enforce the shape so no raw text can ever be stored.
+    match /users/{uid}/ledger/{runId} {
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly([
+             'createdAt', 'route', 'reason', 'entityCounts', 'uniqueEntities',
+             'charsSent', 'charsKeptLocal', 'detectors', 'leakCheckPassed'])
+        && request.resource.data.route in ['LOCAL_RAW', 'CLOUD_SCRUBBED']
+        && request.resource.data.reason is string && request.resource.data.reason.size() < 300;
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow update: if false;
+    }
+  }
+}

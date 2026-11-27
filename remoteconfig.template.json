@@ -1,0 +1,26 @@
+{
+  "parameters": {
+    "enabled_entity_types": {
+      "defaultValue": {
+        "value": "[\"PERSON\",\"ADDRESS\",\"DOB\",\"EMAIL\",\"PHONE\",\"AADHAAR\",\"PAN\",\"CARD\",\"IFSC\",\"UPI\",\"ACCOUNT\",\"MEDICAL_ID\",\"OTHER_ID\",\"CUSTOM\"]"
+      },
+      "description": "JSON array of entity types to redact before any cloud call. Add HEALTH / ORG for stricter orgs.",
+      "valueType": "JSON"
+    },
+    "cloud_model": {
+      "defaultValue": { "value": "" },
+      "description": "Override the cloud Gemini model name. Empty = Firebase AI Logic default.",
+      "valueType": "STRING"
+    },
+    "max_local_chars": {
+      "defaultValue": { "value": "6000" },
+      "description": "Above this size (document + question) Auto mode skips on-device answering and uses scrubbed cloud.",
+      "valueType": "NUMBER"
+    },
+    "nano_chunk_chars": {
+      "defaultValue": { "value": "3000" },
+      "description": "Chunk size for on-device entity extraction.",
+      "valueType": "NUMBER"
+    }
+  }
+}
